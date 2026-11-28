@@ -29,7 +29,28 @@
         <nav class="header__nav" id="main-nav">
           <ul class="header__list">
             <li><a href="index.html" class="header__link">Inicio</a></li>
-            <li><a href="tienda.html" class="header__link active">Tienda</a></li>
+            <li class="header__item header__item--dropdown">
+              <div class="header__dropdown-trigger">
+                <a href="tienda.html" class="header__link">Tienda</a>
+                <button
+                  type="button"
+                  class="header__submenu-btn"
+                  aria-label="Desplegar categorías de la tienda"
+                  aria-expanded="false"
+                >
+                  ▾
+                </button>
+              </div>
+
+              <ul class="header__submenu">
+                <li><a href="tienda.html?categoria=Cookies">Cookies</a></li>
+                <li><a href="tienda.html?categoria=Muffins">Muffins</a></li>
+                <li><a href="tienda.html?categoria=Waffles">Waffles</a></li>
+                <li><a href="tienda.html?categoria=Snacks%20Salados">Snacks Salados</a></li>
+                <li><a href="tienda.html?categoria=Alfajores">Alfajores</a></li>
+                <li><a href="tienda.html?categoria=Box">Box</a></li>
+              </ul>
+            </li>
             <li><a href="mi-historia.html" class="header__link">Mi Historia</a></li>
           </ul>
         </nav>
@@ -51,6 +72,93 @@
   </header>
 
   <main id="main-content">
+    <section class="shop">
+      <div class="shop__container">
+        <header class="section-header">
+          <h1 class="section-header__title">Nuestra Tienda</h1>
+          <p class="section-header__desc">Elegí una categoría para explorar nuestros snacks caseros y armar tu pedido por WhatsApp.</p>
+        </header>
+
+        <!-- Barra de filtros con las 6 categorías -->
+        <div class="shop__filters" role="group" aria-label="Filtrar productos por categoría">
+          <button type="button" class="filter-btn" data-category="Cookies">Cookies</button>
+          <button type="button" class="filter-btn" data-category="Muffins">Muffins</button>
+          <button type="button" class="filter-btn" data-category="Waffles">Waffles</button>
+          <button type="button" class="filter-btn" data-category="Snacks Salados">Snacks Salados</button>
+          <button type="button" class="filter-btn" data-category="Alfajores">Alfajores</button>
+          <button type="button" class="filter-btn" data-category="Box">Box</button>
+        </div>
+
+        <!-- Vista 1: Grilla con las 6 categorías -->
+        <div class="shop__categories-grid" id="categories-grid">
+          <article class="category-card" data-category="Cookies">
+            <button type="button" class="category-card__btn">
+              <div class="category-card__img-wrap">
+                <img src="/img/cookies-vainilla-chips.webp" alt="Cookies caseras saludables" loading="lazy" />
+              </div>
+              <h2 class="category-card__title">Cookies</h2>
+            </button>
+          </article>
+
+          <article class="category-card" data-category="Muffins">
+            <button type="button" class="category-card__btn">
+              <div class="category-card__img-wrap">
+                <img src="/img/muffin-banana.webp" alt="Muffins saludables" loading="lazy" />
+              </div>
+              <h2 class="category-card__title">Muffins</h2>
+            </button>
+          </article>
+
+          <article class="category-card" data-category="Waffles">
+            <button type="button" class="category-card__btn">
+              <div class="category-card__img-wrap">
+                <img src="/img/waffles-surtidos.webp" alt="Waffles saludables" loading="lazy" />
+              </div>
+              <h2 class="category-card__title">Waffles</h2>
+            </button>
+          </article>
+
+          <article class="category-card" data-category="Snacks Salados">
+            <button type="button" class="category-card__btn">
+              <div class="category-card__img-wrap">
+                <img src="/img/chipas-batata-queso.webp" alt="Snacks salados saludables" loading="lazy" />
+              </div>
+              <h2 class="category-card__title">Snacks Salados</h2>
+            </button>
+          </article>
+
+          <article class="category-card" data-category="Alfajores">
+            <button type="button" class="category-card__btn">
+              <div class="category-card__img-wrap">
+                <img src="/img/alfajores-surtidos.webp" alt="Alfajores saludables surtidos" loading="lazy" />
+              </div>
+              <h2 class="category-card__title">Alfajores</h2>
+            </button>
+          </article>
+
+          <article class="category-card" data-category="Box">
+            <button type="button" class="category-card__btn">
+              <div class="category-card__img-wrap">
+                <img src="/img/box-festejo.webp" alt="Box para eventos y degustación" loading="lazy" />
+              </div>
+              <h2 class="category-card__title">Box</h2>
+            </button>
+          </article>
+        </div>
+
+        <!-- Vista 2: Productos de la categoría elegida (se muestra con JS) -->
+        <div class="shop__products-view is-hidden" id="products-view">
+          <div class="shop__products-bar">
+            <button type="button" class="btn btn--outline shop__back-btn" id="back-to-categories">
+              ← Volver a categorías
+            </button>
+            <h2 class="shop__current-category" id="current-category-title"></h2>
+          </div>
+
+          <div class="shop__grid" id="products-grid"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -84,6 +192,50 @@
       <p>&copy; 2026 Iupi Snacks Saludables. Todos los derechos reservados.</p>
     </div>
   </footer>
+
+  <!-- MODAL DE DETALLE DE PRODUCTO -->
+  <dialog class="product-modal" id="product-modal" aria-labelledby="modal-title">
+    <div class="product-modal__content">
+      <button type="button" class="product-modal__close" id="modal-close" aria-label="Cerrar detalle">&times;</button>
+      <div class="product-modal__grid">
+        <div class="product-modal__img-wrap">
+          <img src="/img/cookies-vainilla-chips.webp" alt="" id="modal-img" />
+        </div>
+        <div class="product-modal__info">
+          <span class="product-modal__category" id="modal-category">Cookies</span>
+          <h2 class="product-modal__title" id="modal-title">Cookies Vainilla y Chips de Chocolate</h2>
+          <p class="product-modal__desc" id="modal-desc">Descripción completa del producto e ingredientes.</p>
+          <p class="product-modal__price" id="modal-price">$13.000</p>
+          <button type="button" class="btn btn--primary" id="modal-add-btn">Agregar al pedido</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- PANEL LATERAL DEL CARRITO (DRAWER) -->
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="cart-title">
+    <div class="cart-drawer__overlay" id="cart-overlay"></div>
+    <div class="cart-drawer__panel">
+      <header class="cart-drawer__header">
+        <h2 class="cart-drawer__title" id="cart-title">Tu Pedido</h2>
+        <button type="button" class="cart-drawer__close" id="cart-close" aria-label="Cerrar carrito">&times;</button>
+      </header>
+
+      <div class="cart-drawer__body" id="cart-items">
+        <p class="cart-drawer__empty">Tu carrito está vacío. ¡Sumá tus snacks favoritos!</p>
+      </div>
+
+      <footer class="cart-drawer__footer">
+        <div class="cart-drawer__total">
+          <span>Total estimado:</span>
+          <strong id="cart-total">$0</strong>
+        </div>
+        <button type="button" class="btn btn--primary cart-drawer__checkout-btn" id="whatsapp-order-btn">
+          Enviar pedido por WhatsApp
+        </button>
+      </footer>
+    </div>
+  </aside>
 
   <script type="module" src="/src/js/main.js"></script>
 </body>

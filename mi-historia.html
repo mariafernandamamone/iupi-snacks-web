@@ -29,7 +29,28 @@
         <nav class="header__nav" id="main-nav">
           <ul class="header__list">
             <li><a href="index.html" class="header__link">Inicio</a></li>
-            <li><a href="tienda.html" class="header__link">Tienda</a></li>
+            <li class="header__item header__item--dropdown">
+              <div class="header__dropdown-trigger">
+                <a href="tienda.html" class="header__link">Tienda</a>
+                <button
+                  type="button"
+                  class="header__submenu-btn"
+                  aria-label="Desplegar categorías de la tienda"
+                  aria-expanded="false"
+                >
+                  ▾
+                </button>
+              </div>
+
+              <ul class="header__submenu">
+                <li><a href="tienda.html?categoria=Cookies">Cookies</a></li>
+                <li><a href="tienda.html?categoria=Muffins">Muffins</a></li>
+                <li><a href="tienda.html?categoria=Waffles">Waffles</a></li>
+                <li><a href="tienda.html?categoria=Snacks%20Salados">Snacks Salados</a></li>
+                <li><a href="tienda.html?categoria=Alfajores">Alfajores</a></li>
+                <li><a href="tienda.html?categoria=Box">Box</a></li>
+              </ul>
+            </li>
             <li><a href="mi-historia.html" class="header__link active">Mi Historia</a></li>
           </ul>
         </nav>
@@ -133,6 +154,31 @@
       <p>&copy; 2026 Iupi Snacks Saludables. Todos los derechos reservados.</p>
     </div>
   </footer>
+
+  <!-- PANEL LATERAL DEL CARRITO (DRAWER) -->
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="cart-title">
+    <div class="cart-drawer__overlay" id="cart-overlay"></div>
+    <div class="cart-drawer__panel">
+      <header class="cart-drawer__header">
+        <h2 class="cart-drawer__title" id="cart-title">Tu Pedido</h2>
+        <button type="button" class="cart-drawer__close" id="cart-close" aria-label="Cerrar carrito">&times;</button>
+      </header>
+
+      <div class="cart-drawer__body" id="cart-items">
+        <p class="cart-drawer__empty">Tu carrito está vacío. ¡Sumá tus snacks favoritos!</p>
+      </div>
+
+      <footer class="cart-drawer__footer">
+        <div class="cart-drawer__total">
+          <span>Total estimado:</span>
+          <strong id="cart-total">$0</strong>
+        </div>
+        <button type="button" class="btn btn--primary cart-drawer__checkout-btn" id="whatsapp-order-btn">
+          Enviar pedido por WhatsApp
+        </button>
+      </footer>
+    </div>
+  </aside>
 
   <script type="module" src="/src/js/main.js"></script>
 </body>
