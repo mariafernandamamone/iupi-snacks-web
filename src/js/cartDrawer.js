@@ -1,7 +1,7 @@
 /**
- * Inicializa el panel lateral del carrito (apertura y cierre).
- * @param {import('./Cart.js').default} cart - Instancia del carrito de compras.
- * @returns {void}
+ * Inicializa el panel lateral del carrito, sus eventos y el envío por WhatsApp.
+ * @param {import('./models/Cart.js').default} cart - Instancia del carrito de compras.
+ * @returns {{ renderCart: () => void, openDrawer: () => void } | undefined}
  */
 export function initCartDrawer(cart) {
   const cartToggle = document.getElementById("cart-toggle");
@@ -34,7 +34,7 @@ export function initCartDrawer(cart) {
   }
 
   /**
-   * Renderiza el contenido del carrito, los totales y el contador del header.
+   * Renderiza los ítems del carrito, los totales y el contador del header.
    * @returns {void}
    */
   function renderCart() {
@@ -58,26 +58,66 @@ export function initCartDrawer(cart) {
           : "";
 
         return `
-            <article class="cart-item" data-key="${item.key}">
+          <article class="cart-item" data-key="${item.key}">
             <img src="${item.imagen}" alt="${item.nombre}" class="cart-item__img" />
             <div class="cart-item__info">
-                <h3 class="cart-item__title">${item.nombre}</h3>
-                ${varianteHTML}
-                <p class="cart-item__price">$${subtotal}</p>
-                <div class="cart-item__controls">
+              <h3 class="cart-item__title">${item.nombre}</h3>
+              ${varianteHTML}
+              <p class="cart-item__price">$${subtotal}</p>
+              <div class="cart-item__controls">
                 <button type="button" class="cart-item__qty-btn" data-action="decrease" aria-label="Restar unidad">-</button>
                 <span class="cart-item__qty">${item.cantidad}</span>
                 <button type="button" class="cart-item__qty-btn" data-action="increase" aria-label="Sumar unidad" ${item.cantidad >= item.stock ? "disabled" : ""}>+</button>
-                </div>
+              </div>
             </div>
             <button type="button" class="cart-item__remove" data-action="remove" aria-label="Eliminar producto">&times;</button>
-            </article>
+          </article>
         `;
       })
-    .join("");
+      .join("");
   }
+
+  // Delegación de eventos para modificar cantidades o eliminar ítems
+  cartItems.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-action]");
+    if (!btn) return;
+
+    const itemEl = btn.closest(".cart-item");
+    if (!itemEl) return;
+
+    const key = itemEl.dataset.key;
+    const action = btn.dataset.action;
+
+    const item = cart.items.find((i) => i.key === key);
+    if (!item) return;
+
+    switch (action) {
+      case "increase":
+        cart.actualizarCantidad(key, item.cantidad + 1);
+        break;
+
+      case "decrease":
+        cart.actualizarCantidad(key, item.cantidad - 1);
+        break;
+
+      case "remove":
+        cart.eliminar(key);
+        break;
+    }
+
+    renderCart();
+  });
+
+  whatsappBtn.addEventListener("click", () => {
+    if (cart.items.length === 0) return;
+    window.open(cart.generarEnlaceWhatsApp(), "_blank", "noopener,noreferrer");
+  });
 
   cartToggle?.addEventListener("click", openDrawer);
   cartClose?.addEventListener("click", closeDrawer);
   cartOverlay?.addEventListener("click", closeDrawer);
+
+  renderCart();
+
+  return { renderCart, openDrawer };
 }
