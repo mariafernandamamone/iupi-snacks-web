@@ -1,8 +1,10 @@
+import Cart from './models/Cart.js';
+import { initCartDrawer } from './cartDrawer.js';
+
 /**
  * Inicializa la navegación principal y los controles globales del sitio.
  */
 document.addEventListener('DOMContentLoaded', () => {
-  // Menú hamburguesa en dispositivos móviles
   const menuToggle = document.getElementById('menu-toggle');
   const mainNav = document.getElementById('main-nav');
 
@@ -13,14 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Submenú desplegable de categorías en móvil
-  const dropdownItem = document.querySelector('.header__item--dropdown');
-  const submenuBtn = document.querySelector('.header__submenu-btn');
-
-  if (dropdownItem && submenuBtn) {
-    submenuBtn.addEventListener('click', () => {
-      const isExpanded = dropdownItem.classList.toggle('is-open');
-      submenuBtn.setAttribute('aria-expanded', isExpanded);
-    });
-  }
+  const cart = new Cart();
+  initCartDrawer(cart);
 });
