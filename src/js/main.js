@@ -1,8 +1,9 @@
 import Cart from './models/Cart.js';
 import { initCartDrawer } from './cartDrawer.js';
+import { initShop } from './shop.js';
 
 /**
- * Inicializa la navegación principal y los controles globales del sitio.
+ * Inicializa la navegación principal y los módulos de la aplicación.
  */
 document.addEventListener('DOMContentLoaded', () => {
   const menuToggle = document.getElementById('menu-toggle');
@@ -16,5 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const cart = new Cart();
-  initCartDrawer(cart);
+  const drawer = initCartDrawer(cart);
+  initShop(drawer);
 });
