@@ -5,7 +5,7 @@ export const products = [
     categoria: "Cookies",
     imagen: "/img/cookies-vainilla-chips.webp",
     descripcion:
-      "Las clásicas cookies con chips de chocolate, preparadas con harina de trigo sarraceno, harina de almendras, harina de arroz integral, esencia de vainilla, aceite de coco, azúcar mascabo, polvo de hornear sin aluminio y chips de chocolate amargo. Sin TACC, no apto celíacos.",
+      "Pack por 12 unidades. Las clásicas cookies con chips de chocolate, preparadas con harina de trigo sarraceno, harina de almendras, harina de arroz integral, esencia de vainilla, aceite de coco, azúcar mascabo, polvo de hornear sin aluminio y chips de chocolate amargo. Sin TACC, no apto celíacos.",
     precio: 13000,
     stock: 9,
   },
@@ -15,7 +15,7 @@ export const products = [
     categoria: "Cookies",
     imagen: "/img/cookies-coco-vainilla.webp",
     descripcion:
-      "Frescas cookies de coco y vainilla elaboradas con coco, almidón de maíz, huevo, azúcar mascabo, aceite vegetal, esencia de vainilla y polvo de hornear sin aluminio. Sin TACC. No apto celíacos.",
+      "Pack por 12 unidades. Frescas cookies de coco y vainilla elaboradas con coco, almidón de maíz, huevo, azúcar mascabo, aceite vegetal, esencia de vainilla y polvo de hornear sin aluminio. Sin TACC. No apto celíacos.",
     precio: 13000,
     stock: 10,
   },
@@ -25,7 +25,7 @@ export const products = [
     categoria: "Cookies",
     imagen: "/img/cookies-chocolate.webp",
     descripcion:
-      "Irresistibles cookies de chocolate, hechas con harina de almendras, harina de arroz, aceite de coco, cacao, huevo, azúcar mascabo, polvo de hornear y chips de chocolate semiamargo. Sin TACC. No apto celíacos.",
+      "Pack por 12 unidades. Irresistibles cookies de chocolate, hechas con harina de almendras, harina de arroz, aceite de coco, cacao, huevo, azúcar mascabo, polvo de hornear y chips de chocolate semiamargo. Sin TACC. No apto celíacos.",
     precio: 13000,
     stock: 10,
   },
@@ -35,7 +35,7 @@ export const products = [
     categoria: "Cookies",
     imagen: "/img/cookies-marmoladas.webp",
     descripcion:
-      "Deliciosas cookies marmoladas, elaboradas con harina de almendras, harina de arroz integral, harina de trigo sarraceno, cacao, huevo, azúcar mascabo, aceite vegetal, esencia de vainilla, polvo de hornear y bicarbonato sin aluminio. Sin TACC. No apto celíacos.",
+      "Pack por 12 unidades. Deliciosas cookies marmoladas, elaboradas con harina de almendras, harina de arroz integral, harina de trigo sarraceno, cacao, huevo, azúcar mascabo, aceite vegetal, esencia de vainilla, polvo de hornear y bicarbonato sin aluminio. Sin TACC. No apto celíacos.",
     precio: 13000,
     stock: 10,
   },
@@ -171,7 +171,7 @@ export const products = [
     categoria: "Snacks Salados",
     imagen: "/img/chipas-batata-queso.webp",
     descripcion:
-      "Exquisitas chipas de batata y queso, una combinación irresistible para los amantes de los sabores intensos.",
+      "Pack por 200 g. Exquisitas chipas de batata y queso, una combinación irresistible para los amantes de los sabores intensos.",
     precio: 7800,
     stock: 3,
   },
@@ -181,7 +181,7 @@ export const products = [
     categoria: "Snacks Salados",
     imagen: "/img/crackers-con-tacc.webp",
     descripcion:
-      "Crackers Con TACC, el snack crujiente y delicioso que te acompaña en todo momento.",
+      "Pack por 100 g. Crackers Con TACC, el snack crujiente y delicioso que te acompaña en todo momento.",
     precio: 6200,
     stock: 2,
   },

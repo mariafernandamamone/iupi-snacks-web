@@ -18,5 +18,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const cart = new Cart();
   const drawer = initCartDrawer(cart);
-  initShop(drawer);
+  initShop(cart, drawer);
 });

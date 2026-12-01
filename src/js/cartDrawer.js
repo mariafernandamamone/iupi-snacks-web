@@ -15,6 +15,8 @@ export function initCartDrawer(cart) {
 
   if (!cartDrawer) return;
 
+  const baseUrl = import.meta.env.BASE_URL;
+
   /**
    * Abre el panel lateral del carrito.
    * @returns {void}
@@ -53,13 +55,14 @@ export function initCartDrawer(cart) {
     cartItems.innerHTML = cart.items
       .map((item) => {
         const subtotal = (item.precio * item.cantidad).toLocaleString("es-AR");
+        const imgSrc = `${baseUrl}${item.imagen.replace(/^\//, "")}`;
         const varianteHTML = item.etiqueta
           ? `<span class="cart-item__variant">${item.etiqueta}</span>`
           : "";
 
         return `
           <article class="cart-item" data-key="${item.key}">
-            <img src="${item.imagen}" alt="${item.nombre}" class="cart-item__img" />
+            <img src="${imgSrc}" alt="${item.nombre}" class="cart-item__img" />
             <div class="cart-item__info">
               <h3 class="cart-item__title">${item.nombre}</h3>
               ${varianteHTML}
