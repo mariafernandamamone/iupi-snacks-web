@@ -28,28 +28,53 @@
     color: $color-white;
 
     &:hover {
-      background-color: $color-mint;
+      background-color: $color-pink;
       color: $color-plum;
     }
   }
 
   &--secondary {
-    background-color: $color-mint;
+    background-color: $color-pink;
     color: $color-plum;
 
     &:hover {
-      background-color: $color-teal-dark;
+      background-color: $color-coral;
       color: $color-white;
     }
   }
 
   &--outline {
-    background-color: $color-pink;
-    color: $color-plum;
+    background-color: transparent;
+    border-color: $color-coral;
+    color: $color-coral;
 
     &:hover {
-      background-color: $color-plum;
-      color: $color-white;
+      background-color: $color-pink;
+      border-color: $color-pink;
+      color: $color-plum;
     }
+  }
+}
+
+.filter-btn {
+  padding: 0.65rem 1.45rem;
+  border-radius: 999px;
+  border: 1.5px solid $color-pink;
+  background-color: $color-white;
+  font-family: $font-brand;
+  font-size: 1.3rem;
+  color: $color-plum;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    border-color: $color-coral;
+    background-color: $color-pink;
+  }
+
+  &.is-active {
+    background-color: $color-coral;
+    border-color: $color-coral;
+    color: $color-white;
   }
 }
