@@ -74,6 +74,26 @@ function renderProducts(productsList, container) {
   container.innerHTML = productsList.map(createProductCardHTML).join("");
 }
 
+/**
+ * Genera el HTML de los radio buttons para las opciones dentro del modal.
+ * @param {import('./models/Product.js').default} product - Instancia del producto.
+ * @returns {string} HTML de las opciones o cadena vacía si no es variable.
+ */
+function createModalOptionsHTML(product) {
+  if (!product.esVariable()) return "";
+
+  return product.opciones
+    .map(
+      (opcion, index) => `
+      <label class="product-card__option">
+        <input type="radio" name="modal-option" value="${opcion.id}" ${index === 0 ? "checked" : ""} ${opcion.stock <= 0 ? "disabled" : ""} />
+        <span>${opcion.etiqueta}</span>
+      </label>
+    `
+    )
+    .join("");
+}
+
 // ==========================================
 // INICIALIZACIÓN DE LA TIENDA
 // ==========================================
@@ -95,6 +115,19 @@ export function initShop(cart, cartDrawer) {
   );
   const backBtn = document.getElementById("back-to-categories");
   const filterBtns = document.querySelectorAll(".filter-btn");
+
+  const modal = document.getElementById("product-modal");
+  const modalClose = document.getElementById("modal-close");
+  const modalImg = document.getElementById("modal-img");
+  const modalCategory = document.getElementById("modal-category");
+  const modalTitle = document.getElementById("modal-title");
+  const modalDesc = document.getElementById("modal-desc");
+  const modalOptions = document.getElementById("modal-options");
+  const modalPrice = document.getElementById("modal-price");
+  const modalAddBtn = document.getElementById("modal-add-btn");
+  const baseUrl = import.meta.env.BASE_URL;
+
+  let currentModalProduct = null;
 
   const catalogo = products.map((item) => new Product(item));
 
@@ -125,6 +158,28 @@ export function initShop(cart, cartDrawer) {
       btn.classList.toggle("is-active", btn.dataset.category === categoryName);
     });
   }
+
+  /** Abre el modal con los detalles del producto seleccionado. 
+   * @param {import('./models/Product.js').default} product */
+  function openProductModal(product) {
+    currentModalProduct = product;
+    modalImg.src = `${baseUrl}${product.imagen.replace(/^\//, "")}`;
+    modalImg.alt = product.nombre;
+    modalCategory.textContent = product.categoria;
+    modalTitle.textContent = product.nombre;
+    modalDesc.textContent = product.descripcion;
+    modalOptions.innerHTML = createModalOptionsHTML(product);
+    modalPrice.textContent = product.esVariable() ? `$${product.opciones[0].precio.toLocaleString("es-AR")}` : product.obtenerTextoPrecio();
+    const sinStock = !product.tieneStock();
+    modalAddBtn.disabled = sinStock;
+    modalAddBtn.textContent = sinStock ? "Sin stock" : "Agregar al pedido";
+
+    modal.showModal();
+  }
+
+  // ==========================================
+  // EVENTOS DE LA TIENDA Y MODAL
+  // ==========================================
 
   categoriesGrid.addEventListener("click", (e) => {
     const card = e.target.closest(".category-card");
@@ -178,5 +233,43 @@ export function initShop(cart, cartDrawer) {
       cartDrawer.renderCart();
       cartDrawer.openDrawer();
     }
+
+    if (btn.dataset.action === "details") {
+      openProductModal(product);
+    }
+
+  });
+
+  modalOptions.addEventListener('change', (e) => {
+    if (!e.target.matches('input[type="radio"]')) return;
+    if (!currentModalProduct) return;
+
+    const opcion = currentModalProduct.opciones.find((op) => op.id === Number(e.target.value));
+    if (opcion) {
+      modalPrice.textContent = `$${opcion.precio.toLocaleString("es-AR")}`;
+    }
+  });
+
+  modalAddBtn.addEventListener("click", () => {
+    if (!currentModalProduct) return;
+
+    let opcion = null;
+    if (currentModalProduct.esVariable()) {
+      const radioChecked = modalOptions.querySelector('input[type="radio"]:checked');
+      opcion = currentModalProduct.opciones.find(
+        (op) => op.id === Number(radioChecked.value),
+      );
+    }
+
+    cart.agregar(currentModalProduct, opcion, 1);
+    modal.close();
+    cartDrawer.renderCart();
+    cartDrawer.openDrawer();
+  });
+
+  modalClose.addEventListener("click", () => modal.close());
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.close();
   });
 }
