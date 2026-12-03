@@ -16,6 +16,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const submenuBtns = document.querySelectorAll('.header__submenu-btn');
+
+  submenuBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const dropdownItem = btn.closest('.header__item--dropdown');
+      if (!dropdownItem) return;
+
+      const isOpen = dropdownItem.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', isOpen);
+    });
+  });
+
   const cart = new Cart();
   const drawer = initCartDrawer(cart);
   initShop(cart, drawer);

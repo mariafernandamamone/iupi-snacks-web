@@ -200,12 +200,18 @@ export const products = [
     nombre: "Alfajores Saludables Surtidos",
     categoria: "Alfajores",
     imagen: "/img/alfajores-surtidos.webp",
-    descripcion:
-      "Alfajores artesanales elaborados con ingredientes naturales y rellenos cremosos a base de frutas secas y dátiles. Vienen surtidos y congelados ideales para freezar y consumir cuando quieras. Disponibles en presentaciones de 12 o 16 unidades.",
-    opciones: [
-      { id: 1478, etiqueta: "12 unidades", precio: 31000, stock: 9 },
-      { id: 1479, etiqueta: "16 unidades", precio: 41500, stock: 8 },
-    ],
+    descripcion: `Alfajores artesanales elaborados con ingredientes naturales y rellenos cremosos a base de frutas secas y dátiles. Vienen surtidos y congelados ideales para freezar y consumir cuando quieras. Disponibles en presentaciones de 12 o 16 unidades.
+
+    Variedades incluidas:
+    – Alfajor de chocolate
+    – Alfajor de nuez con crema de dátiles
+    – Alfajor de limón relleno con mousse de pera
+    – Alfajor de almendra con mousse de chocolate
+    – Alfajor de maicena relleno con dátiles`,
+        opciones: [
+          { id: 1478, etiqueta: "12 unidades", precio: 31000, stock: 9 },
+          { id: 1479, etiqueta: "16 unidades", precio: 41500, stock: 8 },
+        ],
   },
   {
     id: 724,

@@ -272,4 +272,11 @@ export function initShop(cart, cartDrawer) {
   modal.addEventListener("click", (e) => {
     if (e.target === modal) modal.close();
   });
+
+  const params = new URLSearchParams(window.location.search);
+  const categoriaInicial = params.get("categoria");
+
+  if (categoriaInicial && catalogo.some((item) => item.categoria === categoriaInicial)) {
+    showCategory(categoriaInicial);
+  }
 }
