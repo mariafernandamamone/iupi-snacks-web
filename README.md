@@ -6,8 +6,7 @@ This project replaces an earlier WordPress/WooCommerce build with a fast, lightw
 
 🔗 **Live Demo:** [View Live Store](https://mariafernandamamone.github.io/iupi-snacks-web/)
 
-![Iupi Store Preview](./.github/assets/iupi-preview.webp)
-
+[![Iupi Store Preview](./.github/assets/iupi-preview.webp)](https://mariafernandamamone.github.io/iupi-snacks-web/)
 ---
 
 ## ✨ Key Features
