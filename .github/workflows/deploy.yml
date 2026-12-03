@@ -28,7 +28,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_WHATSAPP_NUMBER: ${{ secrets.VITE_WHATSAPP_NUMBER }}
+          VITE_WHATSAPP_NUMBER: ${{ secrets.VITE_WHATSAPP_PHONE }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
